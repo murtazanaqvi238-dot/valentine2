@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Mine?</title>
+    <style>
+        :root {
+            --dark-purple: #1a0033;
+            --medium-purple: #330066;
+            --accent-pink: #ff4d94;
+            --text-white: #f0f0f0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, var(--medium-purple) 0%, var(--dark-purple) 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-white);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+        }
+
+        #yesBtn {
+            background-color: var(--accent-pink);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 148, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff1a75;
+        }
+
+        #noBtn {
+            background-color: #444;
+            color: white;
+        }
+
+        #noBtn:hover {
+            background-color: #666;
+        }
+
+        #response-box {
+            margin-top: 25px;
+            padding: 15px;
+            min-height: 60px;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #ffb3d9;
+            line-height: 1.4;
+        }
+
+        #no-counter {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        .rose-container {
+            display: none;
+            margin-top: 20px;
+            font-size: 5rem;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="main-content">
+            <h1 id="title">Will you be my valentine?</h1>
+            
+            <div class="buttons" id="btn-group">
+                <button id="yesBtn" onclick="handleYes()">Yes</button>
+                <button id="noBtn" onclick="handleNo()">No</button>
+            </div>
+
+            <div id="response-box"></div>
+            
+            <div id="no-counter">Resistance count: <span id="count">0</span></div>
+        </div>
+
+        <div id="success-content" class="hidden">
+            <h1 id="success-text"></h1>
+            <div class="rose-container" id="rose">🌹</div>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noResponses = [
+            "someone's about to get their neck devoured soon, cmon now be a good girl",
+            "you deserve a couple of hickeys for being a bad girl",
+            "dont make me spank that pretty little ass of yours",
+            "such a bad girl",
+            "Are you trying to see how far you can push me?",
+            "Keep saying no and see what happens, sweetheart...",
+            "You’re being very bratty today. You know what happens to brats.",
+            "I'm losing my patience... say yes for me."
+        ];
+
+        function handleNo() {
+            noCount++;
+            document.getElementById('count').innerText = noCount;
+            
+            const responseBox = document.getElementById('response-box');
+            
+            // Cycle through messages, or stay on the last one if they keep clicking
+            let messageIndex = (noCount - 1);
+            if (messageIndex >= noResponses.length) {
+                messageIndex = noResponses.length - 1;
+            }
+            
+            responseBox.innerText = noResponses[messageIndex];
+            
+            // Optional: Make the Yes button bigger every time she says No
+            const yesBtn = document.getElementById('yesBtn');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 2) + "px";
+            yesBtn.style.padding = (currentSize + 5) + "px " + (currentSize + 20) + "px";
+        }
+
+        function handleYes() {
+            document.getElementById('main-content').classList.add('hidden');
+            const successContent = document.getElementById('success-content');
+            const successText = document.getElementById('success-text');
+            const rose = document.getElementById('rose');
+
+            successContent.classList.remove('hidden');
+            successText.innerText = "thats like my good girl";
+            rose.style.display = "block";
+        }
+    </script>
+</body>
+</html>
